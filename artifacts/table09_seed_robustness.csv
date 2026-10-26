@@ -1,0 +1,3 @@
+family,config,seeds,val RMSE per seed,val RMSE mean,val RMSE std
+MLP,"units=256, dropout=0.2, anchor=True","[4010, 4011, 4012]","1349, 1344, 1362",1352.0858326787932,9.247203103063661
+CNN,"filters=64, kernel_size=3, dense_units=64, dropout=0.0, anchor=True","[4010, 4011, 4012]","1400, 1444, 1440",1427.980003485028,24.31263412412305
