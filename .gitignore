@@ -1,0 +1,24 @@
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Fast-mode (pipeline check) outputs are never committed
+models/fast_mode/
+artifacts/fast_mode/
+figures/fast_mode/
+
+# Run cache: generated files, never committed (project brief 7.1). Keep run_cache.zip in Google Drive only.
+artifacts/run_cache/
+artifacts/run_cache.zip
+
+# Temporary downloads
+data/*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
