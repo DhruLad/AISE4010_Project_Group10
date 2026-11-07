@@ -1,0 +1,3 @@
+model,config,seeds,val RMSE per seed,val RMSE mean,val RMSE std,mean fold RMSE (selection score)
+MLP (tuned),"units=256, dropout=0.2, anchor=True","[4010, 4011, 4012]","1349, 1344, 1362",1352.0858326787932,9.247203103063661,1666.324687203826
+GRU (tuned),"units=32, num_layers=1, readout=all, dropout=0.0, anchor=False","[4010, 4011, 4012]","1383, 1399, 1368",1383.5318323719985,15.628174259491919,1766.009501623769
