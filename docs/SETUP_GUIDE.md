@@ -1,86 +1,73 @@
-# Step-by-step guide: GitHub, Colab, and the Stage 1 demo
+# Step-by-step guide: Google Drive, Colab, GitHub and the demo (Stage 2)
 
-Your Stage 1 demo is in **Lab 6 (week of Oct 26)**. Do Parts A–D before your lab session. Every click is spelled out; no prior experience is assumed.
+The Stage 2 demo is in **Lab 9 (week of Nov 16)**. The same workflow works for Stage 3. A more detailed, click-by-click version of this guide was shared with the group as a Word document.
+
+> **Rule:** `artifacts/run_cache.zip` (and the `artifacts/run_cache/` folder) are generated caches. Keep them in Google Drive only; **never upload them to GitHub** (project brief §7.1). `.gitignore` already excludes them for command-line Git.
 
 ---
 
-## Part A: Create the GitHub repository (one person, about 10 min)
+## Part A: Put the project into Google Drive (one person, 10 min)
+1. Unzip the project (Windows: right-click the zip → **Extract All…** → **Extract**). Use the inner folder `AISE4010_Project_Group10` that directly contains the notebook.
+2. In https://drive.google.com open **My Drive → 4th yr → Ai4010**. Rename the previous project folder to `AISE4010_Project_Group10_stage1_backup` (right-click → **Rename**).
+3. Drag the new `AISE4010_Project_Group10` folder into **Ai4010**. Wait for "uploads complete".
+4. Open the new folder → `artifacts` and drag `run_cache.zip` into it.
 
-1. **Every member** needs a GitHub account. Go to https://github.com/signup if you don't have one, and send your username to the group chat.
-2. The repo owner (say Dhru) signs in to https://github.com, clicks the **+** in the top-right corner → **New repository**.
-3. Fill in:
-   * Repository name: `AISE4010_Project_Group10`
-   * Visibility: **Private**
-   * Leave "Add a README", ".gitignore" and "license" **unticked** (we already have these files).
-   * Click **Create repository**.
-4. Add your teammates: on the repo page click **Settings** (top bar) → **Collaborators** (left menu) → **Add people** → type each teammate's username → **Add**. Each teammate must accept the email invitation.
-5. Later, add the TA and instructor the same way once you have their GitHub usernames. They **must** have access before Dec 9.
+## Part B: Run the notebook in Colab (15 min)
+1. Right-click `AISE4010_Project_Group10.ipynb` → **Open with → Google Colaboratory**.
+2. **Runtime → Change runtime type → CPU → Save**.
+3. Check the first code cell: `FAST_MODE = False`, `USE_CACHE = True`, `USE_GOOGLE_DRIVE = True`, and `DRIVE_PROJECT_DIR` matches the folder.
+4. **Runtime → Run all**; allow Google Drive access (**Connect to Google Drive** → your account → **Continue**).
+5. §0.2 must print `Run cache ON: 90 stored runs`. Then wait for the last cell (a few minutes).
+6. Check: §13.2 prints `SMOKE TEST PASSED`, §21 prints `STAGE-2 FINALIST: MLP (tuned) ...`, §24.2 prints `STAGE-2 SMOKE TEST PASSED`, and no cell shows a red error.
+7. **File → Save**.
 
-## Part B: Upload the project files (about 5 min)
+Without `run_cache.zip` the notebook still works but retrains all 90 networks (about 2 hours on free Colab).
 
-1. Unzip `AISE4010_Project_Group10.zip` on your computer. You get a folder `AISE4010_Project_Group10` containing the notebook, `README.md`, `requirements.txt`, `.gitignore`, and the folders `data/`, `models/`, `artifacts/`, `figures/` and `docs/`.
-   * **Mac:** `.gitignore` is hidden. Press `Cmd + Shift + .` in Finder to show hidden files.
-   * **Windows:** File Explorer → View → tick **Hidden items**.
-2. On your new (empty) repo page, click the link **"uploading an existing file"**.
-3. Open the unzipped folder, select **everything inside it** (not the folder itself) and **drag** it onto the GitHub upload area. Use Chrome or Edge, which upload sub-folders correctly. Wait until every file is listed.
-4. In "Commit changes", write a message such as `Stage 1: data audit, split, baselines, MLP, CNN, grid search` → choose **Commit directly to the main branch** → **Commit changes**.
-5. Check the repo page shows `data/`, `models/`, `artifacts/`, `figures/`, `docs/` and the notebook. Click the notebook: GitHub renders it with all outputs and figures.
+## Part C: Upload to GitHub, one commit per member (5 min each)
+Each member signs in to **their own** GitHub account in Chrome or Edge, opens the repository, clicks **Add file → Upload files**, drags **only their files** from the unzipped folder on their computer (not from Google Drive), pastes the commit message and clicks **Commit changes**.
 
-> **Individual marks depend on Git history.** Each member must make their *own* commits under their *own* account. Part E lists genuine contributions each member can make for Stage 1. GitHub's web editor works fine for this: open a file → pencil icon → edit → **Commit changes**.
+| Order | Member | Uploads | Commit message |
+|---|---|---|---|
+| 1 | Luca | `AISE4010_Project_Group10.ipynb`, `requirements.txt`, `.gitignore` | Stage 2: add SimpleRNN/LSTM/GRU and TCN, rolling-origin grid search and finalist selection (notebook §15–§27) |
+| 2 | Vishal | folder `artifacts` | Stage 2: add result tables 13–20, Stage-2 checkpoint, run log and predictions |
+| 3 | Jack | folder `figures` | Stage 2: add figures 11–18 (screening, TCN probe, folds, HPO, finalist, cost, test) |
+| 4 | Dhru | folders `models`, `docs` and `README.md` | Stage 2: add finalist and challenger models, TFLite export, README and docs |
 
-## Part C: Run the notebook in Google Colab (each member should do this once, about 20 min)
-
-Re-running on Colab confirms the pipeline works on the course platform. It also means a TA's "re-run this cell" request behaves exactly like your committed notebook.
-
-1. Go to https://drive.google.com → open `My Drive` → `4th yr` → `Ai4010` (the folder from your labs).
-2. Drag the whole unzipped `AISE4010_Project_Group10` folder into it. Wait for "Upload complete".
-3. Open the folder, right-click `AISE4010_Project_Group10.ipynb` → **Open with** → **Google Colaboratory**.
-4. In the **first code cell** (§0.1), change `USE_GOOGLE_DRIVE = False` to `USE_GOOGLE_DRIVE = True`. Check that `DRIVE_PROJECT_DIR` matches where you put the folder. The default is `/content/drive/MyDrive/4th yr/Ai4010/AISE4010_Project_Group10`.
-5. Menu **Runtime → Change runtime type** → **CPU** → Save. The notebook forces CPU anyway, for reproducibility.
-6. Menu **Runtime → Run all**. When asked "Permit this notebook to access your Google Drive files?", click **Connect to Google Drive** and allow access.
-7. Wait about 10–20 minutes. The grid-search cell (§10) takes the longest. Don't close the tab.
-8. Scroll to §13.2: it must print **`SMOKE TEST PASSED`**. Read §14's printed conclusion.
-9. Save: **File → Save** (saves to Drive, with outputs). Because you worked in Drive, the new `models/`, `artifacts/` and `figures/` files are already in your Drive folder.
-10. Put the Colab-executed version on GitHub:
-    * In Colab: **File → Download → Download .ipynb**.
-    * On GitHub: repo page → **Add file → Upload files** → drop the downloaded notebook (same file name, so it replaces the old one). Also upload the `artifacts/`, `figures/` and `models/` folders from Drive (download them from Drive first: right-click folder → Download).
-    * Commit message: `Re-run Stage 1 notebook on Colab (CPU)`.
-
-Your numbers on Colab may differ slightly (in the last digits) from the version in the zip, because CPUs differ. That's expected. The notebook's printed conclusions are computed from whatever run they're in, so the text never contradicts the tables.
-
-**Quick check without retraining (seconds):** run the four §0 cells, then jump to §13.2 (smoke test). This needs `USE_GOOGLE_DRIVE = True` and the folder in Drive.
-
-**If something fails:**
-| Symptom | Fix |
-|---|---|
-| `FileNotFoundError ... Tetuan City power consumption.csv` | The `data/` folder is missing from the Drive project folder, or `DRIVE_PROJECT_DIR` is wrong. Fix the path, or let the notebook download the data (it needs internet). |
-| `ModuleNotFoundError` | Run `!pip install -r requirements.txt` in a new cell, then **Runtime → Restart session** and Run all. |
-| The run stops partway / session disconnected | Colab free sessions time out when idle. Keep the tab in front and re-run. Set `FAST_MODE = True` to check everything in about 1 minute first. |
-| Smoke test fails with "prediction mismatch" | You loaded models from a different run. Run all cells again in one session so models and state are saved together. |
+Check afterwards: the notebook renders on GitHub with outputs; the commit list shows four Stage-2 commits from four accounts; `artifacts/` has `stage2_checkpoint.json` and **no** run-cache file.
 
 ## Part D: Record the commit hash (required before every demo)
+1. Repo page → **commits** link (clock icon). Copy the full hash of the newest Stage-2 commit (copy icon next to the short code).
+2. Share it in the group chat and give it to the TA.
+3. Write it into the README "Stage checkpoints" table (open `README.md` → pencil icon → edit → **Commit changes**). Add it to the notebook's §27 table at the start of Stage 3 (a commit cannot contain its own hash).
 
-1. On the GitHub repo page, click the **clock icon / "N commits"** link (top-right of the file list).
-2. The newest commit is at the top. Click the **copy icon** next to its short code (e.g. `a1b2c3d`). That copies the full 40-character hash.
-3. Paste it into your group chat and onto the paper or laptop you'll bring to the lab, and give it to the TA.
-4. You cannot write a commit's own hash inside that commit (changing the file creates a new commit). Record the Stage 1 hash in the notebook's §15 table and the README **in your next commit**, e.g. at the start of Stage 2.
+## Part E: Prepare the live explanation (1.5 of the 10 points)
+| Member | Owns (Stage 2) |
+|---|---|
+| Luca | §15 plan and HPO declaration, §16 recurrent family, run cache |
+| Jack | §17 TCN (receptive field, causality probe), §18 screening |
+| Vishal | §19 folds, §20 grid search, §21 finalist selection |
+| Dhru | §22 comparison and cost, §23 test report, §24 checkpoint, §25 deployment, §26 conclusion |
 
-## Part E: Split the work and prepare the live explanation (1 point of 5, and every member is questioned)
+Everyone must know the Stage-2 "core five" in `docs/DEMO_PREP.md`.
 
-Suggested split. Each member owns some sections, makes a genuine commit about them, and can explain them without notes:
+## Part F: In the lab
+1. Open the notebook from Drive in Colab **before** your slot; run the §0 cells and the §24.2 smoke test.
+2. Have the GitHub repo open in another tab, showing the commit hash.
+3. Walk through §15 → §26 in order (about 10 minutes); see the demo-flow table in the study guide.
 
-| Member | Owns (sections) | A genuine commit they can make |
-|---|---|---|
-| Member 1 | §1–§3: problem definition, audit, resampling | create the repo (Part A), fill in the contribution log row, add the Stage 1 hash to README later |
-| Member 2 | §4–§7: split, imputer, scaler, windows, lookback | re-run on Colab (Part C) and commit the executed notebook + artifacts |
-| Member 3 | §8 + §11: metrics, baselines, comparison | rewrite the §8/§11 interpretation paragraphs in your own words after reading the tables |
-| Member 4 | §9–§10 + §14: MLP, CNN, grid search, conclusion | rewrite the §14 conclusion/risk paragraph in your own words; double-check the grid table |
+## Optional: Jetson deployment (bonus, brief §10)
+The bonus is for the **locked final model** (Stage 3), needs an available device and instructor approval, and must show latency/resource measurements, numerical agreement and an edge-suitability discussion. §25 already exports the finalist to TensorFlow Lite (`models/deployment/*.tflite`) and checks agreement and latency on a laptop CPU.
+1. Ask the TA in the lab whether a Jetson is available, which JetPack image it runs, and whether the bonus is approved.
+2. Copy the project folder to the Jetson **including `artifacts/run_cache.zip`** (USB stick, or GitHub → green **Code** button → **Download ZIP**, plus the cache zip from Drive).
+3. The notebook's §0 cells import TensorFlow, so the Jetson needs NVIDIA's TensorFlow build for its JetPack version (NVIDIA guide: "Installing TensorFlow for Jetson Platform"; the TA's image may already have it). Then: `python3 -m pip install pandas scikit-learn matplotlib jupyter`.
+4. Start `jupyter notebook`, open the project notebook and run all cells (with the run cache nothing is retrained, so this takes minutes). §25 then measures Table 21 on the device; record memory use with `tegrastats` in a second terminal.
+5. In Stage 3, repeat this for the locked final model and add a short edge-suitability paragraph to the notebook.
 
-Everyone should still be able to answer the "core five" questions in `docs/DEMO_PREP.md`: target, horizon/lookback, split and leakage control, best model and by how much, the unresolved risk.
-
-## Part F: In the lab (demo day)
-
-1. Open the notebook from Drive in Colab **before** your slot. Run §0 cells and §13.2 so a live re-run works instantly.
-2. Also have the GitHub repo open in a browser tab, showing the commit hash.
-3. Walk the TA through it in order: problem (§1) → audit & EDA (§2–§5, Figs. 1–5) → split & windows (§4, §7, Fig. 2, Fig. 6, Table 6) → baselines (Table 7) → MLP/CNN (Fig. 7) → grid search (Tables 8–9, Fig. 8) → comparison & cost (Table 10, Fig. 9) → test report (Table 11, Fig. 10) → conclusion & risk (§14).
-4. If the TA asks for a small live change, see "Live modifications" in `DEMO_PREP.md`.
+## If something fails
+| Symptom | Fix |
+|---|---|
+| §0.2 prints "no run_cache.zip found" | `run_cache.zip` is not in the project's `artifacts` folder in Drive. Upload it there and run again |
+| `FileNotFoundError ... Tetuan City power consumption.csv` | `data/` missing in Drive or `DRIVE_PROJECT_DIR` wrong |
+| Session disconnected | Reconnect → Runtime → Run all; finished runs reload from the cache |
+| Error in §25 (optional deployment) | set `RUN_DEPLOYMENT_EXPORT = False` in that cell and continue |
+| Smoke test "prediction mismatch" | run all cells again in one session |
