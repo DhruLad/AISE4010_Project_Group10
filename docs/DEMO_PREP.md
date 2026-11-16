@@ -1,4 +1,4 @@
-# Stage 1 demo prep: likely TA questions and how to answer them
+# Demo prep: likely TA questions and how to answer them (Stages 1 and 2)
 
 "Live explanation" is worth 1 of the 5 Stage-1 points, and the TA can question **any** member about **any** part. Every member should be able to answer the *core five* without notes. The numbers below come from the committed run. If you re-run on Colab, check them against your Tables 7–12 (they may differ in the last digits).
 
@@ -6,7 +6,7 @@
 1. **What do you predict?** The next 24 hourly values of Zone 1 electricity load (kW) in Tetouan, Morocco. Each forecast is made at every hour from the previous 48 hours of load plus calendar features: a day-ahead forecast.
 2. **Why hourly, why 24 h, why 48 h?** Hourly is the resolution of day-ahead scheduling and removes 10-min noise. A 24-h horizon matches next-day planning. The lookback L=48 (two daily cycles) came from candidates {24, 48, 168}, scored with Ridge on validation. 48 was within 1% of 168 at a third of the inputs, so our pre-declared parsimony rule (shortest L within 2% of the best) picked it.
 3. **How do you avoid leakage?** Chronological 60/20/20 split on whole days; the scaler and imputer are fitted on train only; forward-fill only (no back-fill or interpolation); windows built inside each block; every choice (lookback, Ridge α, early stopping, grid search) uses validation only; test is evaluated once, for reporting.
-4. **What's your best model and by how much?** On validation, the tuned MLP with the seasonal-naive anchor: RMSE ≈ 1349 kW. That is ≈ 23% better than seasonal naive and ≈ 3% better than Ridge, and the margin is bigger than the seed spread (±9 kW). On test, Ridge was best (1131 vs 1189 kW). Both beat seasonal naive by about 19–23%.
+4. **What's your best model and by how much?** On validation, the tuned MLP with the seasonal-naive anchor: RMSE ≈ 1349 kW. That is ≈ 23% better than seasonal naive and ≈ 3% better than Ridge, and the margin is bigger than the seed spread (±9 kW). On test, Ridge was best (1130 vs 1189 kW). Both beat seasonal naive by about 19–23%.
 5. **What's the unresolved risk?** Seasonal regime shift: the validation block (Aug–Oct) didn't represent the test block (late Oct–Dec). On test all networks over-forecast in Nov–Dec (Table 12), and the worst weeks contain holidays (Eid al-Adha in validation, Mawlid in test). Next: rolling-origin validation, bias tracking, a holiday flag.
 
 ## Data & EDA (§1–§5)
@@ -64,7 +64,7 @@
 | Question | Answer |
 |---|---|
 | Error vs horizon? | Learned models are much better than seasonal naive at short horizons. Error grows over the first ~5 h, then levels off. On validation Ridge is best for h ≤ 4 and the MLP for h ≥ 5. |
-| Cost? | Ridge ≈ 0.01 s training, 5,784 params. Networks 10–35 s, 17k–102k params. Inference about 40 µs per window, negligible for hourly forecasting. |
+| Cost? | Ridge ≈ 0.01–0.02 s training, 5,784 params. Networks roughly 10–25 s, 34k–101k params. Inference about 40 µs per window, negligible for hourly forecasting. |
 | Why is validation selection different from test? | Different regimes: validation is late summer/autumn, test is early winter (lower load, earlier peak, holidays). One hold-out block is one draw. |
 | Did you change anything after seeing test? | No. All choices were locked on validation before §12, which is reporting only. |
 
@@ -75,3 +75,52 @@
 * **"Plot error at horizon 1 vs 24."** `print(rmse_by_horizon(y_val_kw, val_entries["MLP (tuned)"][0])[[0, 23]])`.
 * **"What if L were 24?"** Table 5 already answers it with Ridge: validation RMSE 1527 vs 1401 kW, so one day is not enough context.
 * **"Count parameters by hand."** See the MLP/CNN rows above.
+
+---
+
+# Stage 2 (Lab 9)
+
+"Live explanation" is worth 1.5 of the 10 Stage-2 points. Numbers come from the committed run (identical when the notebook is re-run with the run cache).
+
+## The Stage-2 core five (everyone)
+1. **What did Stage 2 add?** SimpleRNN, LSTM, GRU and a TCN in the same pipeline (same split, windows, scaler, metrics, `fit_network`), a grid search on the best new family over 3 rolling-origin folds, finalist selection, cost, a test report and a checkpoint.
+2. **How did you choose?** Rules declared in §15 before any result: screening → tune the best family → candidates compared by mean RMSE over 3 rolling-origin folds; within 1% → fewer parameters.
+3. **Who won?** The tuned MLP stays the finalist (fold mean 1,666 kW; Ridge 1,684). The tuned GRU (32 units, all-states readout) is the best new model (1,766 kW on the folds, 1,383 kW on the hold-out block).
+4. **What does it cost?** Recurrent cells and the TCN need 2–8× more time per epoch than the MLP (0.32 s); all models predict a window in well under a millisecond.
+5. **What's the risk?** Validation still does not fully predict test: on test the GRU was best (1,127 vs 1,189 kW for the MLP) and every learned model over-forecasts November–December. Test is reporting only, so we did not switch; Stage 3 analyses this regime.
+
+## Stage-2 questions
+| Question | Answer |
+|---|---|
+| What is new in Stage 2? | SimpleRNN, LSTM, GRU and a TCN, added to the same MODEL_REGISTRY and trained by the same fit_network as the MLP and CNN. Then: screening of the new families, a 36-fit grid search on the best one (GRU) over 3 rolling-origin folds, finalist selection on the same folds, a cost comparison, a test report, a checkpoint with smoke test, and an optional TFLite export. |
+| Which model did you select and why? | The tuned MLP from Stage 1 (256 units, dropout 0.2, anchor on). It has the lowest mean RMSE over the 3 rolling-origin folds (1,666 kW) and is the only network within 1% of the best, which is the rule declared in §15 before any result. The hold-out block agrees: 1,352 ± 9 kW over 3 seeds vs 1,384 ± 16 kW for the tuned GRU. |
+| So the new models were useless? | No. The tuned GRU is the best sequence model (1,766 kW on the folds, 1,383 kW on the hold-out block, ahead of Ridge and the tuned CNN there) and was the best model on test. We also learned what matters for sequence models here: the readout and the anchor. The evidence simply did not put a new model ahead of the MLP on validation. |
+| The GRU was best on test. Why not pick it? | Because the test block is for reporting only. Choosing a model after seeing test results is test-set selection, which the brief forbids (§9.2). The disagreement is evidence for our regime-shift risk: the GRU over-forecasts the November–December level less than the MLP. We will analyse that in Stage 3. |
+| Why rolling-origin folds instead of the validation block? | In Stage 1 the single August–October block picked the MLP, but Ridge won on test, so one block is one noisy draw. Three expanding folds cover three regimes, and Lecture 3 recommends expanding-window CV for grid search. Each fold refits its own imputer and scaler on its training part, and the test block is never inside a fold. |
+| How are the folds built? | Train + validation is 1 Jan – 18 Oct (291 days). Fold A trains on 1 Jan – 14 Jun and validates on 15 Jun – 26 Jul; fold B trains to 26 Jul and validates on 27 Jul – 6 Sep; fold C trains to 6 Sep and validates on 7 Sep – 18 Oct. Windows are built inside each part, and early stopping uses the fold's validation window. |
+| Why did you tune the GRU and not the LSTM? | That was the screening rule. With the anchor, the LSTM scored 1,486 kW and the GRU 1,498 kW (+0.8%). They are tied within 1%, so the model with fewer parameters wins: the GRU, with 15,192 against 19,480. The TCN was 1.2% behind. |
+| What exactly was the HPO plan? | It was declared in §15 before any result. Space: units {32, 64, 128} × readout {last, all} × anchor {off, on}. Fixed: 1 layer, no dropout, lr 1e-3, batch 64. Budget: 12 configurations × 3 folds = 36 fits, 1 seed. Objective: mean fold validation RMSE. Stopping: early stopping with patience 15 per fit, and the search ends after the 12 configurations. Selection: lowest objective, with ties within 1% going to fewer parameters. |
+| What did the grid search show? | The readout dominates: all states give about 1,770 kW against about 2,100 kW for the last state. The anchor is essential with the last-state readout (22–23%) but changes the score by less than 1.5% with all states. The unit count barely matters. Five trials tied within 1%; the rule picked 32 units, all states and no anchor (1,766 kW, 40,632 parameters). |
+| Why does reading all hidden states help? | The day-ahead forecast depends on the exact hourly values of the last day. A last-state RNN has to compress 48 hours into one vector; reading all 48 hidden states gives the forecast head hour-by-hour information, much like the MLP sees every lag. |
+| Why does the anchor help the recurrent models so much? | Without it, the network must rebuild the whole 24-hour profile and level from its hidden state. With it, the network adds a correction to yesterday's profile (residual learning). It lowered validation RMSE by 9–28% for the new families. |
+| Count the GRU parameters by hand. | Default GRU: 3·64·(64+5+2) = 13,632 plus Dense(24) 64·24+24 = 1,560, total 15,192. LSTM: 4·64·(64+5+1) = 17,920 + 1,560 = 19,480. SimpleRNN: 64·(64+5+1) = 4,480 + 1,560 = 6,040. Tuned GRU (32 units, all states): 3·32·39 = 3,744 plus Dense on 48·32 = 1,536 inputs: 1,536·24+24 = 36,888, total 40,632. |
+| Why +2 in the GRU formula? | Keras's GRU (reset_after=True) keeps separate input and recurrent bias vectors, so each of its 3 weight blocks (update gate, reset gate, candidate state) has 2 bias vectors. |
+| How does your TCN work? | Four residual blocks with dilations 1, 2, 4 and 8. Each block has two causal dilated Conv1D layers (32 filters, kernel 3), each followed by LayerNorm and ReLU, plus a 1×1 shortcut when the channel count changes. The receptive field is 1 + 2·(3−1)·(1+2+4+8) = 61 hours, at least the 48-hour window. The newest position feeds Dense(24), with the optional anchor. |
+| How do you know it is causal? | With the Assignment-3 probe (§17.2). Changing input hour 30 leaves every output before position 30 exactly unchanged. Changing each input hour in turn always changes the newest output, so the forecast uses the whole window. |
+| Why LayerNorm and not BatchNorm in the TCN? | As in Assignment 3: LayerNorm normalises each time step's channels on its own, so there is no mixing across time and no dependence on batch statistics. It behaves the same in training and inference. |
+| What does each model cost? | Parameters: MLP (tuned) 67,864, GRU (tuned) 40,632, TCN 23,736, Ridge 5,784. Time per epoch: MLP 0.32 s · SimpleRNN 0.65 s · LSTM 1.5 s · GRU 1.9 s (tuned 1.4 s) · TCN 2.5 s. Training: MLP (tuned) 13 s, GRU (tuned) 40 s. Inference: ≈30–120 µs per window in batch for every network, and a few µs per single forecast with TFLite. |
+| Why are the RNNs and the TCN slower? | An RNN must process the 48 hours one after another, so the steps cannot run in parallel. The TCN has 8 convolution layers over 48 steps. The MLP is essentially one matrix multiplication. |
+| Is the comparison fair? | Yes. Every model uses the same split, windows, scaler, metrics and fit_network (Adam 1e-3, batch 64, early stopping with patience 15, best weights restored, seed 4010), and every finalist candidate was trained on the same folds. One caveat favours the GRU, not the MLP: the GRU was tuned on these folds, while the MLP was tuned on the hold-out block in Stage 1. |
+| What is the run cache? Isn't that cheating? | It stores each finished training run: validation outputs, learning curves, timings and, for hold-out models, the weights. Each run is keyed by family, hyperparameters, seed, data and protocol. Training is deterministic, so reloading equals re-running on the same machine. run_log.csv has a 'cached' column, and USE_CACHE = False retrains everything. The cache is not committed, as the brief requires. |
+| What are the test results? | Reporting only. GRU (tuned) 1,127 kW, Ridge 1,130, MLP (tuned) 1,189, CNN (tuned) 1,222, seasonal naive 1,463. Every learned model over-forecasts November–December: MLP −734/−642 kW, GRU −508/−411, Ridge −362/−278; the seasonal naive is nearly unbiased. |
+| Why might the GRU transfer better to winter? | It is a hypothesis we have not tested yet. The GRU's state follows the most recent hours, which may let it track the falling winter level better than the MLP's fixed per-lag weights; its winter bias is indeed smaller. Stage 3 will test this with error-by-regime and level-adaptation ablations. |
+| What did you save for Stage 3? | models/stage2_finalist.keras and artifacts/stage2_checkpoint.json: hyperparameters, best epoch, selection evidence, folds, the HPO grid and the preprocessing state (lookback, features, scaler, imputer, split). Also all tables, the run log and the predictions. The §24.2 smoke test reloads all of it from the raw CSV in seconds. |
+| What about the Jetson? | The finalist is exported to TFLite. The float32 file is 275 kB and matches Keras within 0.005 kW; the float16 file is 139 kB and within 2.3 kW. One forecast takes a few microseconds on this CPU. An on-device run is an optional bonus for the locked Stage-3 model and needs instructor approval. |
+| Are the Stage-1 numbers the same as in your Stage-1 checkpoint? | Yes. The Stage-1 sections are re-run unchanged and reproduce every accuracy number of our Stage-1 commit (f846ad3) exactly, e.g. MLP (tuned) validation 1,349.4 kW and test 1,189.0 kW; only measured training and inference times differ slightly. The Colab copy we ran on the day (MLP validation 1,350.5, test 1,235.5) differs slightly because a different CPU and TensorFlow version change floating-point rounding and therefore the training path. Training is deterministic on a given machine, and no decision changed (L = 48, MLP finalist). That test gap is the same size as the MLP's seed spread on test (1,159–1,246 kW), a reminder not to over-read small test differences. |
+
+## Stage-2 live changes
+* **"Train one model live."** New cell: `r = fit_network("GRU", {**DEFAULT_HP["GRU"], "anchor": True}, seed=1, tag="live"); print(r["val"], r["train_s"])`. A new seed is not in the cache, so it really trains (about 1 minute).
+* **"Prove the TCN is causal."** Re-run the §17.2 cell after changing `t0_probe = 30` to another hour.
+* **"Show the folds don't leak."** New cell: `for f, F in FOLDS.items(): print(f, F['fit_period'], F['val_period'], round(F['mean']), round(F['std']))`.
+* **"Show the Stage-2 smoke test."** Run the §0 cells, then §24.2.
+* **"What if we picked by the hold-out block only?"** Table 18 shows the hold-out ranking next to the fold means: both put the MLP first.
