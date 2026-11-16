@@ -1,0 +1,14 @@
+Check,Result
+Rows (records),52416
+First timestamp,2017-01-01 00:00:00
+Last timestamp,2017-12-30 23:50:00
+Coverage (days),364.0
+Native frequency (most common step),0 days 00:10:00
+Number of distinct step sizes,1
+Sorted in time,True
+Duplicated timestamps,0
+Gaps: missing timestamps on the regular 10min grid,0
+Fully duplicated rows,0
+Missing values (all columns),0
+Non-positive target values,0
+Longest run of identical target values (rows),3
