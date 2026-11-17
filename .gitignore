@@ -10,6 +10,7 @@ venv/
 models/fast_mode/
 artifacts/fast_mode/
 figures/fast_mode/
+jetson/fast_mode/
 
 # Run cache: generated files, never committed (project brief 7.1). Keep run_cache.zip in Google Drive only.
 artifacts/run_cache/
@@ -17,6 +18,9 @@ artifacts/run_cache.zip
 
 # Temporary downloads
 data/*.zip
+
+# Raw tegrastats log written on the Jetson (the parsed numbers are in jetson_results.json)
+jetson/tegrastats.log
 
 # OS files
 .DS_Store

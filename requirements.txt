@@ -3,7 +3,7 @@
 #   Google Colab (group run, Oct 2026): tensorflow 2.21.0, keras 3.13.2, numpy 2.1.3, pandas 2.2.3, scikit-learn 1.6.1, matplotlib 3.10.0
 #   older (Colab-like):      tensorflow 2.20.0, keras 3.10.0, numpy 2.1.3, pandas 2.2.3, scikit-learn 1.6.1, matplotlib 3.10.0
 #   newer:                   tensorflow 2.20.0, keras 3.15.1, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, matplotlib 3.11.2
-# Google Colab already provides everything below; no installation is needed there.
+# Google Colab provides everything below except Optuna and LiteRT, which the notebook installs itself (§27, §35).
 # The exact versions of the committed run are saved in artifacts/environment.json.
 numpy>=1.26,<3
 pandas>=2.2,<4
@@ -13,4 +13,7 @@ matplotlib>=3.8,<4
 joblib>=1.3
 tensorflow>=2.16,<2.22        # includes the TensorFlow Lite converter used in the optional deployment section
 keras>=3.0,<4
+optuna>=4,<6                  # Stage-3 HPO (TPE); §27 installs it automatically in Colab
+ai-edge-litert>=1.2           # LiteRT runtime for the deployment checks (§25, §35); installed automatically in Colab
 notebook>=7
+# On the Jetson (§35): only Python 3 + NumPy are needed to run jetson/jetson_forecast.py (no TensorFlow).
