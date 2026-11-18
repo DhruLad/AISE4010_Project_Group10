@@ -1,0 +1,5 @@
+,tokens,readout,token shape,embedding,params (Keras),params (formula),output shape
+0,48 tokens of 1 h,last,"(48, 5)","(48, 32)",18072,18072,"(None, 24)"
+1,48 tokens of 1 h,all,"(48, 5)","(48, 32)",54168,54168,"(None, 24)"
+2,12 tokens of 4 h,last,"(12, 20)","(12, 32)",18552,18552,"(None, 24)"
+3,12 tokens of 4 h,all,"(12, 20)","(12, 32)",27000,27000,"(None, 24)"
