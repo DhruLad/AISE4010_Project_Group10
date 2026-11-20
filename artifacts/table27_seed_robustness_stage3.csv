@@ -1,0 +1,4 @@
+model,config,val RMSE seed 4010,val RMSE seed 4011,val RMSE seed 4012,val RMSE mean,val RMSE std,best epochs,mean fold RMSE (selection score)
+MLP (TPE-tuned),"units=47, dropout=0.491, anchor=True, num_layers=1, lr=0.000284, batch_size=32",1358.5770517704032,1336.133587884249,1359.296949572051,1351.3358630755677,13.170476128661544,"71, 116, 77",1658.2602235116603
+MLP (tuned),"units=256, dropout=0.2, anchor=True",1349.3711808259125,1344.4997943491192,1362.3865228613483,1352.0858326787932,9.247203103063661,"24, 33, 37",1666.324687203826
+Transformer (screened),"d_model=32, num_heads=4, ff_dim=64, num_layers=2, dropout=0.1, patch_len=1, readout=all, anchor=True",1437.940611547859,1425.5275539397283,1441.7394060629176,1435.069190516835,8.478787140216168,"22, 18, 20",1753.8753613643823

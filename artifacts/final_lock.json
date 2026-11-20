@@ -1,0 +1,30 @@
+{
+  "locked_at": "2026-11-25T11:51:22",
+  "name": "MLP (TPE-tuned)",
+  "family": "MLP",
+  "hp": {
+    "units": 47,
+    "dropout": 0.491,
+    "anchor": true,
+    "num_layers": 1,
+    "lr": 0.000284,
+    "batch_size": 32
+  },
+  "seed": 4010,
+  "file": "models/final_model.keras",
+  "sha256": "d90415d3b146c9ce02403fd45d50d7cdb9bf239eff46763c9b8c843b68a559f7",
+  "weights_sha256": "f5a8f5e7e3ab26621534b8e9114c553ea33860ac7bbef4d153d361aa27f87007",
+  "params": 12479,
+  "epochs": {
+    "best_epoch_restored": 71,
+    "epochs_run": 86
+  },
+  "trained_on": "training block (1 Jan - 6 Aug 2017); early stopping on the validation block (7 Aug - 18 Oct 2017)",
+  "selection": {
+    "rule": "lowest mean validation RMSE over 3 rolling-origin folds; within 1% -> fewest parameters",
+    "mean_fold_rmse": 1658.2602235116603,
+    "holdout_val_rmse_seed_mean": 1351.3358630755677,
+    "holdout_val_rmse_seed_std": 13.170476128661544
+  },
+  "test_block_used_before_lock": false
+}
