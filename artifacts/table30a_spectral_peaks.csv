@@ -1,0 +1,7 @@
+,period (h),share of variance near the peak (%),interpretation
+0,24.0,61.43437050943703,daily cycle
+1,12.0,18.912683548634732,2nd daily harmonic (morning + evening peaks)
+2,8.0,7.167917796763687,3rd daily harmonic
+3,5232.0,2.332990545618478,slow level change (seasonal trend)
+4,6.0,1.5807286294444831,4th daily harmonic
+5,168.7741935483871,0.5299594454419753,

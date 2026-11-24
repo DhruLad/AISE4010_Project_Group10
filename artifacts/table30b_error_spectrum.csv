@@ -1,0 +1,4 @@
+model,day-ahead error variance (kW²),"share at periods ≥ 7 days (slow level error, %)","share at 24 h, 12 h, 8 h (daily shape, %)"
+MLP (TPE-tuned) = FINAL,1340542.2823870021,35.62064411847898,3.953474813878137
+Ridge (linear AR),1462084.5243511791,28.477033223832855,3.2131336646569544
+Seasonal naive (24 h),2148184.339452615,13.345597527089437,1.7867667614289777
