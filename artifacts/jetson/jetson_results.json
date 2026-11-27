@@ -1,0 +1,68 @@
+{
+  "run_at": "2026-11-23T17:56:53",
+  "device": {
+    "model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+    "is_jetson": true,
+    "l4t": "# R39 (release)",
+    "power_mode": "NV Power Mode: MAXN_SUPER",
+    "machine": "aarch64",
+    "cpu_count": 6,
+    "ram_total_MB": 7485,
+    "os": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39",
+    "python": "3.12.3",
+    "numpy": "1.26.4"
+  },
+  "n_test_windows": 1681,
+  "latency_repeats": 2000,
+  "numpy_runs": [
+    {
+      "model": "MLP (TPE-tuned)",
+      "file": "final_model_numpy.npz",
+      "params": 12479,
+      "size_kB": 47.6,
+      "runtime": "NumPy 1.26.4",
+      "max_abs_diff_vs_keras_kW": 0.0,
+      "test_RMSE_kW": 1131.8361421131453,
+      "latency_median_ms": 0.04683899987867335,
+      "latency_p99_ms": 0.058142239968219656,
+      "batch_throughput_windows_per_s": 88055.48092252217,
+      "process_RSS_MB": 37.0
+    },
+    {
+      "model": "Transformer (screened)",
+      "file": "transformer_numpy.npz",
+      "params": 54168,
+      "size_kB": 209.9,
+      "runtime": "NumPy 1.26.4",
+      "max_abs_diff_vs_keras_kW": 0.02643855934002204,
+      "test_RMSE_kW": 1109.0801830257603,
+      "latency_median_ms": 2.9065969993098406,
+      "latency_p99_ms": 2.9805056096029148,
+      "batch_throughput_windows_per_s": 454.14551729214077,
+      "process_RSS_MB": 37.4
+    }
+  ],
+  "litert_runs": [],
+  "power": {
+    "model": "MLP (TPE-tuned)",
+    "idle_VDD_IN_mW": 4850.428571428572,
+    "load_VDD_IN_mW": 6033.243243243243,
+    "forecasts_in_10_s": 211729,
+    "ms_per_forecast": 0.04723024431120023,
+    "approx_energy_above_idle_mJ_per_forecast": 0.05586462592467907,
+    "ram_used_MB": 2047.0,
+    "mean_cpu_load_pct_load": 17.36936936936937,
+    "samples_idle": 14,
+    "samples_load": 37,
+    "phases_split_by": "time stamps"
+  },
+  "files_sha256": {
+    "deployment_bundle.npz": "dff7b0b189091fdb8f7ee0d044835cfc1de82fee54622de74afe8a71433b6d51",
+    "final_model_float16.tflite": "74d316a69b98b89eb419c46a4ac398c3b6d107fe8f3b12431ed110115291cb49",
+    "final_model_float32.tflite": "1796e9e6a3436d3574d857423f7dd6b9c8ba5997b7028f01df0cc8a11d78771e",
+    "final_model_int8-dynamic.tflite": "76bf848865ca9988ced3029bcd4d4be528db6709c97eefce9669210455148504",
+    "final_model_numpy.npz": "ed9b7b3e270f9bfd68302fea0a993401215775449ef12597522507ce884f26c9",
+    "transformer_numpy.npz": "189c0d7e5e1ca76035300e20eb3571d7fca192f908f95097fe0add1bdba4916b"
+  },
+  "process_RSS_MB_before_models": 36.4
+}

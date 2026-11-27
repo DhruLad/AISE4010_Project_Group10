@@ -1,0 +1,6 @@
+Device: {"model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super", "is_jetson": true, "l4t": "# R39 (release)", "power_mode": "NV Power Mode: MAXN_SUPER", "machine": "aarch64", "cpu_count": 6, "ram_total_MB": 7485, "os": "Linux-6.8.12-1021-tegra-aarch64-with-glibc2.39", "python": "3.12.3", "numpy": "1.26.4"}
+MLP (TPE-tuned)              NumPy: max|diff vs Keras| 0.0000 kW | test RMSE 1131.8 kW | median 0.047 ms, p99 0.058 ms per forecast | 88055 windows/s (batch)
+Transformer (screened)       NumPy: max|diff vs Keras| 0.0264 kW | test RMSE 1109.1 kW | median 2.907 ms, p99 2.981 ms per forecast | 454 windows/s (batch)
+LiteRT not installed: TensorFlow Lite files skipped (optional; NumPy results above are the main check).
+Measuring board power with tegrastats: 5 s idle, then 10 s of forecasts ...
+Power (VDD_IN, whole board): idle 4850 mW, while forecasting 6033 mW, 211729 forecasts in 10 s (14 + 37 readings)
