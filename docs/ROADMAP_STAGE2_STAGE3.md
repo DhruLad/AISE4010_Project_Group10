@@ -1,5 +1,8 @@
 # Roadmap for Stage 3 (after the Stage 2 checkpoint)
 
+> **Status (final submission):** this roadmap was written at the Stage-2 checkpoint and is kept as a record of the plan. Stage 3 is now complete in the notebook (§27–§37). Differences from this plan, decided and declared in §27 before any Stage-3 result: the Transformer follows the Lecture-7 design (sinusoidal positional encoding, post-norm encoder, newest-token or all-token readout, optional patching) instead of the learned positional embedding below; the HPO uses Bayesian optimisation (TPE) with fold-wise pruning instead of plain random search; and the final model is **not** refitted on train + validation, so that every row of the final table (Table 28) is trained on identical data.
+
+
 Stages 1 and 2 built one evaluation contract (split, windows, features, scaler, metrics, training protocol) and one selection machinery (rolling-origin folds, a pre-declared parsimony rule, a run cache). Stage 3 plugs the Transformer into the same machinery, spends a larger validation-only HPO budget, locks the final model and evaluates the test block once.
 
 > All executable work must stay **inside the notebook** (project brief §7.1). The code below is meant to be pasted into notebook cells, not run as `.py` scripts.
