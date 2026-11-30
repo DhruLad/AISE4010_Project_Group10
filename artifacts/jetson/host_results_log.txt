@@ -1,10 +1,10 @@
-Device: {"model": "vm", "is_jetson": false, "l4t": "", "power_mode": "", "machine": "x86_64", "cpu_count": 2, "ram_total_MB": 8024, "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39", "python": "3.13.18", "numpy": "2.5.3"}
-MLP (TPE-tuned)              NumPy: max|diff vs Keras| 0.0000 kW | test RMSE 1131.8 kW | median 0.012 ms, p99 0.029 ms per forecast | 1020078 windows/s (batch)
-Transformer (screened)       NumPy: max|diff vs Keras| 0.0145 kW | test RMSE 1109.1 kW | median 1.069 ms, p99 1.329 ms per forecast | 950 windows/s (batch)
+Device: {"model": "vm", "is_jetson": false, "l4t": "", "power_mode": "", "machine": "x86_64", "cpu_count": 2, "ram_total_MB": 8024, "os": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39", "python": "3.13.18", "numpy": "2.5.3"}
+MLP (TPE-tuned)              NumPy: max|diff vs Keras| 0.0000 kW | test RMSE 1131.8 kW | median 0.011 ms, p99 0.032 ms per forecast | 1055599 windows/s (batch)
+Transformer (screened)       NumPy: max|diff vs Keras| 0.0145 kW | test RMSE 1109.1 kW | median 0.879 ms, p99 1.152 ms per forecast | 1064 windows/s (batch)
 final_model_float16.tflite   LiteRT 1 thread(s): max|diff| 2.7650 kW | median 0.003 ms
-final_model_float16.tflite   LiteRT 2 thread(s): max|diff| 2.7650 kW | median 0.005 ms
+final_model_float16.tflite   LiteRT 2 thread(s): max|diff| 2.7650 kW | median 0.004 ms
 final_model_float32.tflite   LiteRT 1 thread(s): max|diff| 0.0043 kW | median 0.003 ms
-final_model_float32.tflite   LiteRT 2 thread(s): max|diff| 0.0043 kW | median 0.005 ms
+final_model_float32.tflite   LiteRT 2 thread(s): max|diff| 0.0043 kW | median 0.004 ms
 final_model_int8-dynamic.tflite LiteRT 1 thread(s): max|diff| 145.9379 kW | median 0.003 ms
 final_model_int8-dynamic.tflite LiteRT 2 thread(s): max|diff| 145.9379 kW | median 0.003 ms
 Board power not measured (add --power, after `sudo -v`, to measure it).

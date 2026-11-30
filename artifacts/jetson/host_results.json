@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-11-25T18:26:18",
+  "run_at": "2026-12-01T23:33:39",
   "device": {
     "model": "vm",
     "is_jetson": false,
@@ -8,7 +8,7 @@
     "machine": "x86_64",
     "cpu_count": 2,
     "ram_total_MB": 8024,
-    "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "os": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
     "python": "3.13.18",
     "numpy": "2.5.3"
   },
@@ -23,10 +23,10 @@
       "runtime": "NumPy 2.5.3",
       "max_abs_diff_vs_keras_kW": 0.0,
       "test_RMSE_kW": 1131.8361421131453,
-      "latency_median_ms": 0.012402999971072859,
-      "latency_p99_ms": 0.029270959936411597,
-      "batch_throughput_windows_per_s": 1020078.1230214786,
-      "process_RSS_MB": 43.1
+      "latency_median_ms": 0.01066700008323096,
+      "latency_p99_ms": 0.03172350005797852,
+      "batch_throughput_windows_per_s": 1055598.849848509,
+      "process_RSS_MB": 43.0
     },
     {
       "model": "Transformer (screened)",
@@ -36,9 +36,9 @@
       "runtime": "NumPy 2.5.3",
       "max_abs_diff_vs_keras_kW": 0.014498564800305758,
       "test_RMSE_kW": 1109.0801835717393,
-      "latency_median_ms": 1.0685290000083114,
-      "latency_p99_ms": 1.3286506999554601,
-      "batch_throughput_windows_per_s": 949.5921153887749,
+      "latency_median_ms": 0.8785794999539576,
+      "latency_p99_ms": 1.1517851499684184,
+      "batch_throughput_windows_per_s": 1063.514920481697,
       "process_RSS_MB": 40.7
     }
   ],
@@ -49,8 +49,8 @@
       "size_kB": 28.6,
       "max_abs_diff_vs_keras_kW": 2.7649615929985885,
       "test_RMSE_kW": 1131.9352837174129,
-      "latency_median_ms": 0.0029144999871277832,
-      "latency_p99_ms": 0.005018190023520219
+      "latency_median_ms": 0.002817999984472408,
+      "latency_p99_ms": 0.005483649995312589
     },
     {
       "file": "final_model_float16.tflite",
@@ -58,8 +58,8 @@
       "size_kB": 28.6,
       "max_abs_diff_vs_keras_kW": 2.7649615929985885,
       "test_RMSE_kW": 1131.9352837174129,
-      "latency_median_ms": 0.0046369999608941725,
-      "latency_p99_ms": 0.01619110998603901
+      "latency_median_ms": 0.004236999984641443,
+      "latency_p99_ms": 0.016094489988063287
     },
     {
       "file": "final_model_float32.tflite",
@@ -67,8 +67,8 @@
       "size_kB": 53.1,
       "max_abs_diff_vs_keras_kW": 0.004264283765223809,
       "test_RMSE_kW": 1131.836130133041,
-      "latency_median_ms": 0.0028780000320693944,
-      "latency_p99_ms": 0.0052900399202826486
+      "latency_median_ms": 0.002848000008270901,
+      "latency_p99_ms": 0.005232140034650001
     },
     {
       "file": "final_model_float32.tflite",
@@ -76,8 +76,8 @@
       "size_kB": 53.1,
       "max_abs_diff_vs_keras_kW": 0.004264283765223809,
       "test_RMSE_kW": 1131.836130133041,
-      "latency_median_ms": 0.00506099996755438,
-      "latency_p99_ms": 0.017412149920801312
+      "latency_median_ms": 0.004278999995221966,
+      "latency_p99_ms": 0.016977259973600667
     },
     {
       "file": "final_model_int8-dynamic.tflite",
@@ -85,8 +85,8 @@
       "size_kB": 16.7,
       "max_abs_diff_vs_keras_kW": 145.9378625624813,
       "test_RMSE_kW": 1134.7414061210657,
-      "latency_median_ms": 0.0032090000559037435,
-      "latency_p99_ms": 0.0065751299302974076
+      "latency_median_ms": 0.0029080000558678876,
+      "latency_p99_ms": 0.008145500037244346
     },
     {
       "file": "final_model_int8-dynamic.tflite",
@@ -94,8 +94,8 @@
       "size_kB": 16.7,
       "max_abs_diff_vs_keras_kW": 145.9378625624813,
       "test_RMSE_kW": 1134.7414061210657,
-      "latency_median_ms": 0.0033059999395845807,
-      "latency_p99_ms": 0.00778670999125097
+      "latency_median_ms": 0.0029130000029908842,
+      "latency_p99_ms": 0.008111160055932487
     }
   ],
   "power": null,
@@ -107,5 +107,5 @@
     "final_model_numpy.npz": "ed9b7b3e270f9bfd68302fea0a993401215775449ef12597522507ce884f26c9",
     "transformer_numpy.npz": "189c0d7e5e1ca76035300e20eb3571d7fca192f908f95097fe0add1bdba4916b"
   },
-  "process_RSS_MB_before_models": 40.0
+  "process_RSS_MB_before_models": 39.9
 }
