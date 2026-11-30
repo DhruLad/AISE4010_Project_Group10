@@ -23,22 +23,15 @@ The final demo is in **Lab 11 (week of Nov 30)**; the report and the final repos
 
 Without `run_cache.zip` the notebook still works but retrains every network (several hours on free Colab).
 
-## Part C: Upload to GitHub, one commit per member (5 min each)
-Each member signs in to **their own** GitHub account in Chrome or Edge, opens the repository, clicks **Add file → Upload files**, drags **only their files** from the unzipped folder on their computer (not from Google Drive), pastes the commit message and clicks **Commit changes**.
+## Part C: How the commits are organised
+The history is grouped by stage. Each commit adds one or two notebook sections together with the tables, figures and models those sections produce, and is authored by the member who owns those sections (contribution log, notebook §37). README changes are Dhru's and docs changes are Jack's. Each stage's checkpoint is the commit recorded for that lab; the README "Stage checkpoints" table lists them. The Stage-1 and Stage-2 checkpoints (f846ad3, 2067339) were made before the history was grouped, so they are not on `main`; the tags `stage1-checkpoint` and `stage2-checkpoint` keep them in the repository.
 
-| Order | Member | Uploads | Commit message |
-|---|---|---|---|
-| 1 | Luca | `AISE4010_Project_Group10.ipynb`, `requirements.txt`, `.gitignore` | Stage 3: add Transformer, Bayesian HPO, locked final test, analysis and Jetson deployment (notebook §27–§37) |
-| 2 | Vishal | folder `artifacts` | Stage 3: add HPO trials, final selection, lock, final test, analysis and deployment tables (22–39), Jetson results, final checkpoint |
-| 3 | Jack | folders `figures` and `docs` | Stage 3: add figures 0 and 19–31 and update the docs |
-| 4 | Dhru | folders `models`, `jetson` and `README.md` | Stage 3: add the locked final model, deployment exports, Jetson benchmark and README |
-
-Check afterwards: the notebook renders on GitHub with outputs; the commit list shows four Stage-3 commits from four accounts; `artifacts/` has `final_lock.json` and **no** run-cache file.
+Check: the notebook renders on GitHub with outputs; `artifacts/` has `final_lock.json` and **no** run-cache file.
 
 ## Part D: Record the final commit hash (required before the demo and for the submission)
 1. Repo page → **commits** link (clock icon). Copy the full hash of the newest Stage-3 commit (copy icon next to the short code).
 2. Put it into the README "Stage checkpoints" table (open `README.md` → pencil icon → edit → **Commit changes**).
-3. That README commit is now the newest commit: give **its** hash to the TA in Lab 11 and submit it on Dec 9.
+3. That README commit only records the hash: give the hash **in the table** (the Stage-3 commit) to the TA in Lab 11 and submit it on Dec 9.
 
 ## Part E: Prepare the live explanation (2 of the 15 points)
 | Member | Owns (Stage 3) |

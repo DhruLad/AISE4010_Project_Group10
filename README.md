@@ -81,11 +81,13 @@ Run the notebook top to bottom (`Run all`). It runs strictly in section order:
 All training is on CPU with deterministic TensorFlow ops and a fixed seed (4010), so a re-run on the same machine reproduces the numbers exactly (checked: retraining the final model without the cache gives the same validation RMSE and best epoch); different CPU types can change the last digits. The lock (`artifacts/final_lock.json`, `models/final_model.keras`) is written once; later runs verify it instead of rewriting it. With the cache, the Stage-3 HPO re-enqueues the recorded trial sequence (`artifacts/table25_hpo_trials_stage3.csv`), so a different Optuna version cannot change the search. The run cache (`artifacts/run_cache/`, packed as `run_cache.zip`) is a generated file and is git-ignored, as the project brief requires.
 
 ## Stage checkpoints
-| Stage | Lab | Commit hash |
-|---|---|---|
-| 1 | Lab 6 | f846ad32a88df6f9e000a48cf2ac6cf22f7732d0 |
-| 2 | Lab 9 | 2067339f9ec8ee48d8c360efe1165538e3712294 |
-| 3 (final) | Lab 11 | ea28fbcd993b8bb00e485fb0e311226a5b0f7cfd |
+| Stage | Lab | Commit hash | Date |
+|---|---|---|---|
+| 1 | Lab 6 | f846ad32a88df6f9e000a48cf2ac6cf22f7732d0 | 10/25/2026 |
+| 2 | Lab 9 | 2067339f9ec8ee48d8c360efe1165538e3712294 | 11/16/2026 |
+| 3 (final) | Lab 11 | this commit (a commit cannot contain its own hash) | 11/29/2026 |
+
+The Stage-1 and Stage-2 checkpoints are the commits that were on GitHub at Lab 6 and Lab 9. The history was later grouped by stage (`docs/SETUP_GUIDE.md`, Part C), so these two commits are not on `main`; the tags `stage1-checkpoint` and `stage2-checkpoint` keep them in the repository.
 
 ## Citation
 A. Salam and A. El Hibaoui, *Power Consumption of Tetouan City* [Dataset], UCI Machine Learning Repository, 2018. https://doi.org/10.24432/C5B034
